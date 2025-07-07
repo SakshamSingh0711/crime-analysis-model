@@ -1,0 +1,222 @@
+/* Police Theme Styles */
+body {
+  background-color: #7bbfeb;
+  /* background-image: url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=2070&auto=format&fit=crop'); */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+/* Header Styles */
+.header {
+  background: linear-gradient(to right, #1a237e, #283593);
+  color: white;
+  padding: 10px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-bottom: 4px solid #ffc107;
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.header .subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  margin-top: 5px;
+}
+
+/* Main Container */
+.main-container {
+  max-width: 800px;
+  /* max-height: 500px; */
+  margin: 30px auto;
+  background-color: rgba(255, 254, 254, 0.95);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+/* Upload Container */
+.upload-container {
+  text-align: center;
+  padding: 5px;
+  animation: fadeIn 1s ease-in;
+  position: relative;
+  background: rgba(255, 255, 255, 0.9);
+  
+}
+
+.upload-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(to right, #1a237e, #ffc107, #d32f2f);
+}
+
+.upload-container h2 {
+  color: #1a237e;
+  margin-bottom: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.upload-container p {
+  color: #555;
+  margin-bottom: 2px;
+  font-size: 16px;
+}
+
+/* Upload Form */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 10px;
+  animation: slideUp 0.8s ease-in;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 10px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+}
+
+.upload-form input {
+  padding: 1px 1px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  background-color: #f9f9f9;
+}
+
+.upload-form input:focus {
+  border-color: #1a237e;
+  box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.2);
+  outline: none;
+  background-color: white;
+}
+
+.upload-form button {
+  padding: 10px;
+  background: linear-gradient(to right, #1a237e, #283593);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.upload-form button:hover {
+  background: linear-gradient(to right, #283593, #1a237e);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+.upload-form button:active {
+  transform: translateY(0);
+}
+
+/* Status Message */
+.status-message {
+  margin-top: 25px;
+  font-weight: bold;
+  padding: 15px;
+  border-radius: 6px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.status-message.success {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #c8e6c9;
+}
+
+.status-message.error {
+  background-color: #ffebee;
+  color: #c62828;
+  border: 1px solid #ffcdd2;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  background-color: #d32f2f;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 10px;
+  background-color: #1a237e;
+  color: white;
+  font-size: 14px;
+  margin-top: 50px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(26, 35, 126, 0.4); }
+  70% { box-shadow: 0 0 0 10px rgba(26, 35, 126, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(26, 35, 126, 0); }
+}
+
+/* Police Seal */
+.police-seal {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 3px solid #1a237e;
+  animation: pulse 2s infinite;
+  margin-top: 10px;
+}
+
+.police-seal img {
+  width: 60px;
+  height: 60px;
+}

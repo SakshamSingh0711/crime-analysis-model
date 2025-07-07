@@ -65,7 +65,7 @@ def generate_property_crime_data(prefix, num, type_):
     scenes = ["Home", "Market", "Street", "Highway", "Bank", "Office"]
     modus = ["Break-in", "Force", "Deception", "Threat"]
     types = {
-        "Property": ["Dispute", "Illegal Acquisition", "Damage"],
+        "Robbery": ["Dispute", "Illegal Acquisition", "Damage"],
         "Loot": ["Highway Robbery", "Bank Loot", "Home Invasion"],
         "Extortion": ["Money Demand", "Threat", "Blackmail"],
         "Housebreaking": ["Daytime", "Nighttime"],
@@ -80,8 +80,8 @@ def generate_property_crime_data(prefix, num, type_):
         "Modus Operandi": random.choice(modus),
         "Classification": random.choice(types[type_]),
         "Lost/Looted Item": random.choice(["Cash", "Jewellery", "Electronics", "Documents"]),
-        "Exposure (₹ value)": (ex := seasonal_variation(m, random.randint(5000, 50000))),
-        "Recovery (₹ value)": int(ex * random.uniform(0.1, 0.8)),
+        "Exposure": (ex := seasonal_variation(m, random.randint(5000, 50000))),
+        "Recovery": int(ex * random.uniform(0.1, 0.8)),
         "Accused Arrested": random.choice(yes_no)
     } for i in range(num)])
 
@@ -122,7 +122,7 @@ crime_data = {
     "Mob Lynching": generate_murder_data("ML", 650),
     "Culpable Homicide": generate_homicide_attempt_data("CH", 870),
     "Attempt to Murder": generate_homicide_attempt_data("AM", 990),
-    "Property": generate_property_crime_data("P", 875, "Property"),
+    "Robbery": generate_property_crime_data("P", 875, "Robbery"),
     "Loot": generate_property_crime_data("L", 760, "Loot"),
     "Extortion": generate_property_crime_data("E", 850, "Extortion"),
     "Housebreaking": generate_property_crime_data("HB", 865, "Housebreaking"),
@@ -132,7 +132,7 @@ crime_data = {
     "Stolen Property": generate_stolen_property_data("SP", 860)
 }
 
-with pd.ExcelWriter("2_bihar_crime_data.xlsx", engine='xlsxwriter') as writer:
+with pd.ExcelWriter("latest_bihar_crime_data.xlsx", engine='xlsxwriter') as writer:
     for name, df in crime_data.items():
         df.to_excel(writer, sheet_name=name, index=False)
 
